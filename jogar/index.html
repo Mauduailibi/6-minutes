@@ -36,27 +36,29 @@ body{background:#1d1330;color:#fdf0dc;overflow:hidden;touch-action:none;font:500
 <p id="aviso">Ligando a sala de crise...</p>
 <button id="ir" hidden>COMEÇAR</button>
 </div>
-<div id="gire"><b>Gire o celular</b><span>O fim do mundo é na horizontal.</span></div>
+<div id="gire"><b data-en="Turn your phone">Gire o celular</b><span data-en="The end of the world is in landscape.">O fim do mundo é na horizontal.</span></div>
 <noscript>O jogo precisa de JavaScript.</noscript>
 <script src="index.js"></script>
 <script>
 {
-const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4985832,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=i=>document.getElementById(i),motor=new Engine(CONFIG);
+const pedido=new URLSearchParams(location.search).get('lang'),EN=pedido?pedido!=='pt':!(navigator.language||'pt').toLowerCase().startsWith('pt'),t=(p,e)=>EN?e:p;
+if(EN){document.documentElement.lang='en';document.querySelectorAll('[data-en]').forEach(x=>{x.textContent=x.dataset.en})}
+const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5412952,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=i=>document.getElementById(i),motor=new Engine(CONFIG);
 const diz=t=>{$('aviso').textContent=t};
-const falhou=e=>{console.error(e);$('capa').hidden=false;$('trilho').hidden=true;$('ir').hidden=true;diz('O jogo não abriu neste navegador. Tente atualizar a página, usar o Chrome, ou baixar a versão instalável.')};
+const falhou=e=>{console.error(e);$('capa').hidden=false;$('trilho').hidden=true;$('ir').hidden=true;diz(t('O jogo não abriu neste navegador. Tente atualizar a página, usar o Chrome, ou baixar a versão instalável.','The game would not open in this browser. Try reloading, using Chrome, or downloading the game.'))};
 const falta=Engine.getMissingFeatures({threads:false});
 if(falta.length)falhou(falta.join(', '));
 else{
   const total=Object.values(CONFIG.fileSizes).reduce((a,b)=>a+b,0);
-  motor.config.update({onProgress:n=>{const p=Math.min(100,n/total*100);$('barra').style.width=p+'%';if(p<100)diz('Ligando a sala de crise... '+Math.floor(p)+'%')}});
+  motor.config.update({onProgress:n=>{const p=Math.min(100,n/total*100);$('barra').style.width=p+'%';if(p<100)diz(t('Ligando a sala de crise... ','Powering up the situation room... ')+Math.floor(p)+'%')}});
   const pacote=CONFIG.mainPack||CONFIG.executable+'.pck';
   Promise.all([motor.init(CONFIG.executable),motor.preloadFile(pacote,pacote)]).then(()=>{
-    $('trilho').hidden=true;diz('Melhor com fone de ouvido.');$('ir').hidden=false;$('ir').focus();
+    $('trilho').hidden=true;diz(t('Melhor com fone de ouvido.','Best with headphones.'));$('ir').hidden=false;$('ir').focus();
     $('ir').onclick=async()=>{
-      $('ir').disabled=true;diz('O jantar está servido...');
+      $('ir').disabled=true;diz(t('O jantar está servido...','Dinner is served...'));
       // tela cheia só no toque: no computador, quem quiser liga nas opções do jogo
       if(matchMedia('(pointer:coarse)').matches){try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){}}
-      motor.start({args:['--main-pack',pacote]}).then(()=>{$('capa').hidden=true;$('canvas').focus()}).catch(falhou);
+      motor.start({args:['--main-pack',pacote,'--','--idioma='+(EN?'en':'pt')]}).then(()=>{$('capa').hidden=true;$('canvas').focus()}).catch(falhou);
     };
   }).catch(falhou);
 }
