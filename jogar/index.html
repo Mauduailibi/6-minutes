@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>6 Minutes to the End of the World</title>
+<style>
+@font-face{font-family:Lilita;src:url(../fontes/LilitaOne.ttf)}
+@font-face{font-family:Fredoka;src:url(../fontes/Fredoka.ttf);font-weight:300 700}
+html,body,#canvas{margin:0;padding:0;border:0}
+body{background:#1d1330;color:#fdf0dc;overflow:hidden;touch-action:none;font:500 18px/1.4 Fredoka,sans-serif}
+#canvas{display:block}#canvas:focus{outline:none}
+#capa{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;padding:20px;background:repeating-conic-gradient(from 0deg at 50% 60%,#241a3d 0 7.5deg,#33264f 7.5deg 15deg);z-index:2}
+#capa img{width:min(520px,72vw,90vh);height:auto}
+#capa button{font:32px Lilita,sans-serif;color:#1d1330;background:#f2c14e;border:5px solid #1d1330;border-radius:18px;padding:14px 38px;box-shadow:0 7px 0 #0d0818;cursor:pointer}
+#capa button:active{transform:translateY(5px);box-shadow:0 2px 0 #0d0818}
+#capa button:focus-visible{outline:4px solid #fdf0dc}
+#trilho{width:min(420px,70vw);height:24px;border:5px solid #0d0818;border-radius:20px;background:#0d0818;overflow:hidden}
+#barra{height:100%;width:0;background:#5fbf7a;border-radius:20px}
+#aviso{margin:0;max-width:34em}
+#gire{position:fixed;inset:0;z-index:3;display:none;place-content:center;text-align:center;background:#5a2a58;font-size:22px;padding:30px;gap:14px}
+#gire b{font:400 40px Lilita,sans-serif}
+@media(orientation:portrait) and (pointer:coarse){#gire{display:grid}}
+[hidden]{display:none!important}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Seu navegador não consegue abrir o jogo.</canvas>
+<div id="capa">
+<img src="../arte/titulo.webp" alt="6 Minutes to the End of the World" width="964" height="373">
+<div id="trilho" role="progressbar" aria-label="Carregando"><div id="barra"></div></div>
+<p id="aviso">Ligando a sala de crise...</p>
+<button id="ir" hidden>COMEÇAR</button>
+</div>
+<div id="gire"><b>Gire o celular</b><span>O fim do mundo é na horizontal.</span></div>
+<noscript>O jogo precisa de JavaScript.</noscript>
+<script src="index.js"></script>
+<script>
+{
+const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4985832,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=i=>document.getElementById(i),motor=new Engine(CONFIG);
+const diz=t=>{$('aviso').textContent=t};
+const falhou=e=>{console.error(e);$('capa').hidden=false;$('trilho').hidden=true;$('ir').hidden=true;diz('O jogo não abriu neste navegador. Tente atualizar a página, usar o Chrome, ou baixar a versão instalável.')};
+const falta=Engine.getMissingFeatures({threads:false});
+if(falta.length)falhou(falta.join(', '));
+else{
+  const total=Object.values(CONFIG.fileSizes).reduce((a,b)=>a+b,0);
+  motor.config.update({onProgress:n=>{const p=Math.min(100,n/total*100);$('barra').style.width=p+'%';if(p<100)diz('Ligando a sala de crise... '+Math.floor(p)+'%')}});
+  const pacote=CONFIG.mainPack||CONFIG.executable+'.pck';
+  Promise.all([motor.init(CONFIG.executable),motor.preloadFile(pacote,pacote)]).then(()=>{
+    $('trilho').hidden=true;diz('Melhor com fone de ouvido.');$('ir').hidden=false;$('ir').focus();
+    $('ir').onclick=async()=>{
+      $('ir').disabled=true;diz('O jantar está servido...');
+      // tela cheia só no toque: no computador, quem quiser liga nas opções do jogo
+      if(matchMedia('(pointer:coarse)').matches){try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){}}
+      motor.start({args:['--main-pack',pacote]}).then(()=>{$('capa').hidden=true;$('canvas').focus()}).catch(falhou);
+    };
+  }).catch(falhou);
+}
+}
+</script>
+</body>
+</html>
+
