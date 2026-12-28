@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>6 Minutes to the End of the World</title>
+<title>Moderate Confidence</title>
 <style>
 @font-face{font-family:Lilita;src:url(../fontes/LilitaOne.ttf)}
 @font-face{font-family:Fredoka;src:url(../fontes/Fredoka.ttf);font-weight:300 700}
@@ -31,7 +31,7 @@ body{background:#1d1330;color:#fdf0dc;overflow:hidden;touch-action:none;font:500
 <body>
 <canvas id="canvas" tabindex="0">Seu navegador não consegue abrir o jogo.</canvas>
 <div id="capa">
-<img src="../arte/titulo.webp" alt="6 Minutes to the End of the World" width="964" height="373">
+<img src="../arte/titulo.webp" alt="Moderate Confidence: 6 Minutes to the End of the World" width="964" height="369">
 <div id="trilho" role="progressbar" aria-label="Carregando"><div id="barra"></div></div>
 <p id="aviso">Ligando a sala de crise...</p>
 <button id="ir" hidden>COMEÇAR</button>
@@ -43,7 +43,7 @@ body{background:#1d1330;color:#fdf0dc;overflow:hidden;touch-action:none;font:500
 {
 const pedido=new URLSearchParams(location.search).get('lang'),EN=pedido?pedido!=='pt':!(navigator.language||'pt').toLowerCase().startsWith('pt'),t=(p,e)=>EN?e:p;
 if(EN){document.documentElement.lang='en';document.querySelectorAll('[data-en]').forEach(x=>{x.textContent=x.dataset.en})}
-const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5412952,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=i=>document.getElementById(i),motor=new Engine(CONFIG);
+const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5417560,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=i=>document.getElementById(i),motor=new Engine(CONFIG);
 const diz=t=>{$('aviso').textContent=t};
 const falhou=e=>{console.error(e);$('capa').hidden=false;$('trilho').hidden=true;$('ir').hidden=true;diz(t('O jogo não abriu neste navegador. Tente atualizar a página, usar o Chrome, ou baixar a versão instalável.','The game would not open in this browser. Try reloading, using Chrome, or downloading the game.'))};
 const falta=Engine.getMissingFeatures({threads:false});
